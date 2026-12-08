@@ -1,0 +1,1371 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>만 5세 영어 단어 & 문장 만들기</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jua&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #F4F7FB;
+      --bg-card: #FFFFFF;
+      --primary: #3B82F6;
+      --primary-dark: #2563EB;
+      --secondary: #10B981;
+      --secondary-dark: #059669;
+      --accent: #F59E0B;
+      --accent-light: #FEF3C7;
+      --danger: #EF4444;
+      --text-main: #1E293B;
+      --text-sub: #64748B;
+      --border-soft: #E2E8F0;
+      --shadow-card: 0 10px 25px rgba(15, 23, 42, 0.07);
+      --radius-lg: 28px;
+      --radius-md: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 16px;
+      min-height: 100vh;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: 'Jua', 'Malgun Gothic', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 820px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* 상단 헤더 & 세트 선택 */
+    header {
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      padding: 14px 20px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+      border: 2px solid var(--border-soft);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.4rem;
+      color: var(--primary-dark);
+    }
+
+    .set-selector {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .set-btn {
+      font-family: 'Jua', sans-serif;
+      font-size: 1rem;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 2px solid var(--border-soft);
+      background: #FFFFFF;
+      color: var(--text-sub);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .set-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .set-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+      box-shadow: 0 4px 10px rgba(59, 130, 246, 0.28);
+    }
+
+    .set-btn.completed {
+      border-color: var(--secondary);
+    }
+
+    /* 3단계 네비게이션 탭 */
+    .step-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .step-tab {
+      font-family: 'Jua', sans-serif;
+      font-size: 1.15rem;
+      padding: 12px 10px;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--border-soft);
+      background: #FFFFFF;
+      color: var(--text-sub);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .step-tab.active {
+      background: #EFF6FF;
+      border-color: var(--primary);
+      color: var(--primary-dark);
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.14);
+    }
+
+    /* 메인 작업 영역 */
+    .stage-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      box-shadow: var(--shadow-card);
+      border: 2px solid var(--border-soft);
+      min-height: 490px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* 공통 버튼 스타일 */
+    .btn {
+      font-family: 'Jua', sans-serif;
+      font-size: 1.15rem;
+      padding: 12px 22px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn:active {
+      transform: scale(0.95);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #FFFFFF;
+      box-shadow: 0 5px 14px rgba(59, 130, 246, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: #FFFFFF;
+      box-shadow: 0 5px 14px rgba(16, 185, 129, 0.3);
+    }
+
+    .btn-secondary:hover {
+      background: var(--secondary-dark);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #FFFFFF;
+      box-shadow: 0 5px 14px rgba(245, 158, 11, 0.3);
+    }
+
+    .btn-outline {
+      background: #FFFFFF;
+      color: var(--text-main);
+      border: 2px solid var(--border-soft);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    .btn-outline.active-toggle {
+      background: #FEF3C7;
+      border-color: var(--accent);
+      color: #B45309;
+    }
+
+    /* ==================== 1단계: 단어 학습 ==================== */
+    .learn-top-bar {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .progress-pill {
+      background: #EFF6FF;
+      color: var(--primary-dark);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 1.05rem;
+    }
+
+    .flashcard {
+      width: 100%;
+      max-width: 420px;
+      background: #FFFFFF;
+      border: 4px solid #E2E8F0;
+      border-radius: 30px;
+      padding: 28px 20px;
+      margin: 14px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.05);
+    }
+
+    .flashcard:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .flashcard.speaking {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 6px rgba(245, 158, 11, 0.2);
+      transform: scale(1.02);
+    }
+
+    .flashcard-emoji {
+      font-size: 6.5rem;
+      line-height: 1.1;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.06));
+    }
+
+    .flashcard-word {
+      font-family: 'Nunito', sans-serif;
+      font-size: 3.4rem;
+      font-weight: 900;
+      color: var(--text-main);
+      letter-spacing: 1px;
+      margin-top: 4px;
+    }
+
+    .flashcard-meaning {
+      font-size: 1.55rem;
+      color: var(--primary-dark);
+      background: #F1F5F9;
+      padding: 6px 20px;
+      border-radius: 999px;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .flashcard-hint {
+      font-size: 0.95rem;
+      color: var(--text-sub);
+      margin-top: 4px;
+    }
+
+    .word-strip {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin: 6px 0 14px;
+    }
+
+    .strip-item {
+      background: #FFFFFF;
+      border: 2px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 6px 14px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--text-sub);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .strip-item.current {
+      border-color: var(--primary);
+      background: #EFF6FF;
+      color: var(--primary-dark);
+      transform: scale(1.08);
+    }
+
+    .learn-controls {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    /* ==================== 2단계: 문장 만들기 ==================== */
+    .scramble-header {
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .scramble-korean {
+      font-size: 1.7rem;
+      color: var(--text-main);
+      margin: 0 0 10px;
+    }
+
+    .sentence-slots {
+      width: 100%;
+      min-height: 150px;
+      background: #F8FAFC;
+      border: 3px dashed #CBD5E1;
+      border-radius: 24px;
+      padding: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 12px 0;
+    }
+
+    .slot-box {
+      width: 125px;
+      height: 125px;
+      border-radius: 20px;
+      border: 3px dashed #CBD5E1;
+      background: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: all 0.2s ease;
+    }
+
+    .slot-number {
+      font-family: 'Nunito', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #CBD5E1;
+    }
+
+    .slot-box.filled {
+      border-style: solid;
+      border-color: var(--primary);
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(59, 130, 246, 0.14);
+    }
+
+    .slot-box.correct {
+      border-color: var(--secondary);
+      background: #ECFDF5;
+    }
+
+    .slot-box.wrong {
+      border-color: var(--danger);
+      background: #FEF2F2;
+      animation: shake 0.4s ease;
+    }
+
+    .word-bank {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin: 16px 0;
+      min-height: 130px;
+    }
+
+    .word-tile {
+      width: 125px;
+      height: 125px;
+      background: #FFFFFF;
+      border: 3px solid var(--border-soft);
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.06);
+      transition: transform 0.15s ease, border-color 0.15s ease, opacity 0.2s ease;
+    }
+
+    .word-tile:hover {
+      border-color: var(--primary);
+      transform: translateY(-4px);
+    }
+
+    .word-tile.used {
+      opacity: 0.25;
+      pointer-events: none;
+      transform: scale(0.92);
+    }
+
+    .tile-emoji {
+      font-size: 3rem;
+      line-height: 1.1;
+    }
+
+    .tile-text {
+      font-family: 'Nunito', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--text-main);
+    }
+
+    .feedback-banner {
+      min-height: 36px;
+      font-size: 1.25rem;
+      text-align: center;
+      margin-bottom: 8px;
+      color: var(--text-sub);
+    }
+
+    .feedback-banner.success {
+      color: var(--secondary-dark);
+    }
+
+    .feedback-banner.error {
+      color: var(--danger);
+    }
+
+    /* ==================== 3단계: 문장 읽기 연습 ==================== */
+    .read-badge {
+      background: #ECFDF5;
+      color: var(--secondary-dark);
+      padding: 8px 20px;
+      border-radius: 999px;
+      font-size: 1.2rem;
+    }
+
+    .completed-sentence-board {
+      width: 100%;
+      background: #FFFFFF;
+      border: 4px solid #E2E8F0;
+      border-radius: 26px;
+      padding: 28px 16px;
+      margin: 14px 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .read-word-card {
+      background: #FFFFFF;
+      border: 3px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      min-width: 105px;
+    }
+
+    .read-word-card:hover {
+      border-color: var(--primary);
+    }
+
+    .read-word-card.highlight {
+      border-color: var(--accent);
+      background: #FEF3C7;
+      transform: scale(1.12);
+      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.28);
+    }
+
+    .read-emoji {
+      font-size: 3.3rem;
+      line-height: 1.1;
+    }
+
+    .read-text {
+      font-family: 'Nunito', sans-serif;
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--text-main);
+    }
+
+    .read-period {
+      font-family: 'Nunito', sans-serif;
+      font-size: 3rem;
+      font-weight: 900;
+      color: var(--text-main);
+      padding-bottom: 10px;
+    }
+
+    .read-korean {
+      font-size: 1.45rem;
+      color: var(--text-sub);
+      margin-bottom: 12px;
+    }
+
+    .star-tracker {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      background: #F8FAFC;
+      border: 2px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 14px 24px;
+      margin: 10px 0 16px;
+    }
+
+    .stars-row {
+      display: flex;
+      gap: 12px;
+      font-size: 2.5rem;
+    }
+
+    .star-icon {
+      opacity: 0.22;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    .star-icon.earned {
+      opacity: 1;
+      transform: scale(1.15);
+    }
+
+    /* 애니메이션 */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(7px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.85); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .pop-in {
+      animation: popIn 0.25s ease;
+    }
+
+    /* 축하 꽃가루 */
+    .confetti-piece {
+      position: fixed;
+      top: -15px;
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      z-index: 999;
+      pointer-events: none;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(105vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .flashcard-emoji { font-size: 5rem; }
+      .flashcard-word { font-size: 2.6rem; }
+      .slot-box, .word-tile { width: 96px; height: 102px; }
+      .tile-emoji { font-size: 2.3rem; }
+      .tile-text { font-size: 1.2rem; }
+      .read-word-card { min-width: 82px; padding: 10px 12px; }
+      .read-emoji { font-size: 2.5rem; }
+      .read-text { font-size: 1.5rem; }
+      .step-tab { font-size: 0.98rem; padding: 10px 6px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- 상단 세트 선택 -->
+    <header>
+      <div class="brand">
+        <span>🌈</span>
+        <span>반짝반짝 영어 문장 놀이</span>
+      </div>
+      <div class="set-selector" id="setSelector"></div>
+    </header>
+
+    <!-- 3단계 이동 탭 -->
+    <nav class="step-tabs">
+      <button class="step-tab active" id="tabLearn" onclick="switchStep('learn')">
+        1. 단어 익히기
+      </button>
+      <button class="step-tab" id="tabScramble" onclick="switchStep('scramble')">
+        2. 문장 만들기
+      </button>
+      <button class="step-tab" id="tabRead" onclick="switchStep('read')">
+        3. 문장 읽기
+      </button>
+    </nav>
+
+    <!-- 메인 학습 카드 -->
+    <main class="stage-card">
+      <!-- ==================== 1단계: 단어 번갈아 학습 ==================== -->
+      <section id="stepLearn" style="width:100%; display:flex; flex-direction:column; align-items:center;">
+        <div class="learn-top-bar">
+          <div class="progress-pill" id="learnProgress">1회전 · 1 / 6</div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-outline" id="toggleMeaningBtn" onclick="toggleMeaning()" style="padding:8px 14px; font-size:0.98rem;">
+              👀 뜻 숨기기
+            </button>
+            <button class="btn btn-outline" id="autoPlayBtn" onclick="toggleAutoPlay()" style="padding:8px 14px; font-size:0.98rem;">
+              ▶ 자동 번갈아 보기
+            </button>
+          </div>
+        </div>
+
+        <!-- 현재 단어 플래시카드 -->
+        <div class="flashcard" id="flashcard" onclick="speakCurrentWord(0.88)">
+          <div class="flashcard-emoji" id="fcEmoji">🍎</div>
+          <div class="flashcard-word" id="fcWord">apples</div>
+          <div class="flashcard-meaning" id="fcMeaning">사과</div>
+          <div class="flashcard-hint">카드를 누르면 소리가 나와요!</div>
+        </div>
+
+        <!-- 목표 단어 번갈아 보기 표시줄 -->
+        <div class="word-strip" id="wordStrip"></div>
+
+        <!-- 컨트롤 버튼 -->
+        <div class="learn-controls">
+          <button class="btn btn-outline" onclick="prevLearnCard()">⬅️ 이전</button>
+          <button class="btn btn-accent" onclick="speakCurrentWord(0.88)">🔊 다시 듣기</button>
+          <button class="btn btn-outline" onclick="speakCurrentWord(0.62)">🐢 천천히</button>
+          <button class="btn btn-primary" id="nextLearnBtn" onclick="nextLearnCard()">다음 단어 ➡️</button>
+        </div>
+      </section>
+
+      <!-- ==================== 2단계: 문장 순서 재배치 ==================== -->
+      <section id="stepScramble" class="hidden" style="width:100%; display:flex; flex-direction:column; align-items:center;">
+        <div class="scramble-header">
+          <h2 class="scramble-korean" id="scrambleKorean">"나는 사과를 좋아해요."</h2>
+          <button class="btn btn-accent" onclick="speakFullSentence(0.82)" style="padding:9px 18px; font-size:1.05rem;">
+            🔊 문장 힌트 듣기
+          </button>
+        </div>
+
+        <!-- 빈칸(슬롯) 영역 -->
+        <div class="sentence-slots" id="sentenceSlots"></div>
+
+        <!-- 피드백 메시지 -->
+        <div class="feedback-banner" id="scrambleFeedback">
+          아래 단어를 차례대로 눌러 문장을 완성해 보세요!
+        </div>
+
+        <!-- 섞인 단어 카드 영역 -->
+        <div class="word-bank" id="wordBank"></div>
+
+        <!-- 하단 버튼 -->
+        <div style="display:flex; gap:12px; flex-wrap:wrap; justify-content:center;">
+          <button class="btn btn-outline" onclick="resetScramble()">🔄 다시 섞기</button>
+          <button class="btn btn-secondary hidden" id="goReadBtn" onclick="switchStep('read')">
+            문장 읽으러 가기 ➡️
+          </button>
+        </div>
+      </section>
+
+      <!-- ==================== 3단계: 완성된 문장 읽기 연습 ==================== -->
+      <section id="stepRead" class="hidden" style="width:100%; display:flex; flex-direction:column; align-items:center;">
+        <div class="read-badge">🎉 문장 완성! 이제 소리 내어 읽어 보아요!</div>
+
+        <!-- 완성된 문장 보드 -->
+        <div class="completed-sentence-board" id="completedBoard"></div>
+        <div class="read-korean" id="readKorean">나는 사과를 좋아해요.</div>
+
+        <!-- 듣기 & 따라 읽기 버튼 -->
+        <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin-bottom:10px;">
+          <button class="btn btn-accent" onclick="playWordByWordReading()">
+            🐢 한 단어씩 따라 읽기
+          </button>
+          <button class="btn btn-primary" onclick="speakFullSentenceWithHighlight()">
+            🔊 전체 문장 듣기
+          </button>
+        </div>
+
+        <!-- 3번 따라 읽기 별 모으기 -->
+        <div class="star-tracker">
+          <div class="stars-row" id="starsRow">
+            <span class="star-icon">⭐</span>
+            <span class="star-icon">⭐</span>
+            <span class="star-icon">⭐</span>
+          </div>
+          <button class="btn btn-secondary" id="readAloudBtn" onclick="earnReadingStar()">
+            🎤 큰 소리로 읽었어요! (0 / 3)
+          </button>
+        </div>
+
+        <!-- 다음 세트 버튼 -->
+        <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
+          <button class="btn btn-outline" onclick="switchStep('learn')">📖 단어 다시 보기</button>
+          <button class="btn btn-primary" id="nextSetBtn" onclick="goToNextSet()">다음 문장 세트 ➡️</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // ==================== 학습 데이터 (만 5세용 5개 문장 세트 · 단어 'a' 제외) ====================
+    const SENTENCE_SETS = [
+      {
+        id: 1,
+        title: "세트 1",
+        korean: "나는 사과를 좋아해요.",
+        words: [
+          { text: "I", emoji: "🙋", meaning: "나" },
+          { text: "like", emoji: "❤️", meaning: "좋아해요" },
+          { text: "apples", emoji: "🍎", meaning: "사과" }
+        ]
+      },
+      {
+        id: 2,
+        title: "세트 2",
+        korean: "나는 강아지 두 마리를 봐요.",
+        words: [
+          { text: "I", emoji: "🙋", meaning: "나" },
+          { text: "see", emoji: "👀", meaning: "봐요" },
+          { text: "two", emoji: "✌️", meaning: "둘" },
+          { text: "dogs", emoji: "🐶", meaning: "강아지들" }
+        ]
+      },
+      {
+        id: 3,
+        title: "세트 3",
+        korean: "그 고양이는 커요.",
+        words: [
+          { text: "The", emoji: "👉", meaning: "그" },
+          { text: "cat", emoji: "🐱", meaning: "고양이" },
+          { text: "is", emoji: "✨", meaning: "~이에요" },
+          { text: "big", emoji: "🐘", meaning: "큰" }
+        ]
+      },
+      {
+        id: 4,
+        title: "세트 4",
+        korean: "그 개구리는 뛸 수 있어요.",
+        words: [
+          { text: "The", emoji: "👉", meaning: "그" },
+          { text: "frog", emoji: "🐸", meaning: "개구리" },
+          { text: "can", emoji: "💪", meaning: "~할 수 있어요" },
+          { text: "jump", emoji: "⬆️", meaning: "점프하다" }
+        ]
+      },
+      {
+        id: 5,
+        title: "세트 5",
+        korean: "내 모자는 빨간색이에요.",
+        words: [
+          { text: "My", emoji: "🙋", meaning: "나의" },
+          { text: "hat", emoji: "🎩", meaning: "모자" },
+          { text: "is", emoji: "✨", meaning: "~이에요" },
+          { text: "red", emoji: "🔴", meaning: "빨간색" }
+        ]
+      }
+    ];
+
+    // ==================== 상태 변수 ====================
+    let currentSetIdx = 0;
+    let currentStep = 'learn'; // 'learn' | 'scramble' | 'read'
+    let completedSets = new Set();
+
+    // 1단계 상태 (목표 단어들을 2회전 번갈아 제시)
+    let learnSequence = [];
+    let learnIndex = 0;
+    let hideMeaning = false;
+    let autoPlayTimer = null;
+
+    // 2단계 상태
+    let scrambledWords = [];
+    let placedWordIds = [];
+    let scrambleSolved = false;
+
+    // 3단계 상태
+    let readingStars = 0;
+    let readingTimers = [];
+
+    // ==================== 음성(TTS) 및 효과음 ====================
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) audioCtx = new AudioContextClass();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playTone(freq, duration = 0.14, type = 'sine', delay = 0) {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+      gain.gain.setValueAtTime(0.14, ctx.currentTime + delay);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(ctx.currentTime + delay);
+      osc.stop(ctx.currentTime + delay + duration);
+    }
+
+    function playPopSound() {
+      playTone(520, 0.08, 'sine');
+    }
+
+    function playSuccessChime() {
+      playTone(523.25, 0.14, 'triangle', 0);
+      playTone(659.25, 0.14, 'triangle', 0.11);
+      playTone(783.99, 0.18, 'triangle', 0.22);
+      playTone(1046.5, 0.32, 'triangle', 0.34);
+    }
+
+    function playGentleError() {
+      playTone(260, 0.18, 'sine', 0);
+      playTone(220, 0.22, 'sine', 0.14);
+    }
+
+    function speakText(text, rate = 0.88, onEnd = null) {
+      if (!('speechSynthesis' in window)) {
+        if (onEnd) onEnd();
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'en-US';
+      utter.rate = rate;
+      utter.pitch = 1.05;
+
+      const voices = window.speechSynthesis.getVoices();
+      const preferred = voices.find(v => v.lang === 'en-US' && (v.name.includes('Google') || v.name.includes('Samantha') || v.name.includes('Natural')))
+        || voices.find(v => v.lang.startsWith('en-US'))
+        || voices.find(v => v.lang.startsWith('en'));
+      if (preferred) utter.voice = preferred;
+
+      if (onEnd) {
+        utter.onend = onEnd;
+        utter.onerror = onEnd;
+      }
+      window.speechSynthesis.speak(utter);
+    }
+
+    function launchConfetti() {
+      const colors = ['#3B82F6', '#10B981', '#F59E0B', '#EC4899', '#8B5CF6'];
+      for (let i = 0; i < 36; i++) {
+        const el = document.createElement('div');
+        el.className = 'confetti-piece';
+        el.style.left = Math.random() * 100 + 'vw';
+        el.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        el.style.animationDuration = (1.6 + Math.random() * 1.4) + 's';
+        el.style.transform = `rotate(${Math.random() * 360}deg)`;
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 3200);
+      }
+    }
+
+    // ==================== 초기화 및 세트 관리 ====================
+    function renderSetSelector() {
+      const container = document.getElementById('setSelector');
+      container.innerHTML = '';
+      SENTENCE_SETS.forEach((set, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'set-btn'
+          + (idx === currentSetIdx ? ' active' : '')
+          + (completedSets.has(idx) ? ' completed' : '');
+        btn.innerHTML = `${set.title} ${completedSets.has(idx) ? '⭐' : ''}`;
+        btn.onclick = () => selectSet(idx);
+        container.appendChild(btn);
+      });
+    }
+
+    function selectSet(idx) {
+      stopAutoPlay();
+      clearReadingTimers();
+      window.speechSynthesis && window.speechSynthesis.cancel();
+      currentSetIdx = idx;
+      renderSetSelector();
+      initLearnStep();
+      initScrambleStep();
+      initReadStep();
+      switchStep('learn');
+    }
+
+    function switchStep(step) {
+      stopAutoPlay();
+      clearReadingTimers();
+      window.speechSynthesis && window.speechSynthesis.cancel();
+      currentStep = step;
+
+      document.getElementById('stepLearn').classList.toggle('hidden', step !== 'learn');
+      document.getElementById('stepScramble').classList.toggle('hidden', step !== 'scramble');
+      document.getElementById('stepRead').classList.toggle('hidden', step !== 'read');
+
+      document.getElementById('tabLearn').classList.toggle('active', step === 'learn');
+      document.getElementById('tabScramble').classList.toggle('active', step === 'scramble');
+      document.getElementById('tabRead').classList.toggle('active', step === 'read');
+
+      if (step === 'learn') {
+        renderLearnCard(true);
+      } else if (step === 'scramble') {
+        if (!scrambleSolved) renderScrambleUI();
+      } else if (step === 'read') {
+        renderReadUI();
+      }
+    }
+
+    // ==================== 1단계: 목표 단어 번갈아 학습 ====================
+    function initLearnStep() {
+      const words = SENTENCE_SETS[currentSetIdx].words;
+      // 단어들을 2회전 번갈아 제시 (예: 0, 1, 2, 0, 1, 2)
+      learnSequence = [];
+      for (let round = 0; round < 2; round++) {
+        for (let i = 0; i < words.length; i++) {
+          learnSequence.push({ wordIndex: i, round: round + 1 });
+        }
+      }
+      learnIndex = 0;
+      renderLearnCard(false);
+    }
+
+    function renderLearnCard(shouldSpeak = true) {
+      const set = SENTENCE_SETS[currentSetIdx];
+      const item = learnSequence[learnIndex];
+      const wordObj = set.words[item.wordIndex];
+
+      document.getElementById('learnProgress').textContent =
+        `${item.round}회전 번갈아 익히기 · ${learnIndex + 1} / ${learnSequence.length}`;
+
+      const card = document.getElementById('flashcard');
+      card.classList.remove('pop-in');
+      void card.offsetWidth;
+      card.classList.add('pop-in');
+
+      document.getElementById('fcEmoji').textContent = wordObj.emoji;
+      document.getElementById('fcWord').textContent = wordObj.text;
+      document.getElementById('fcMeaning').textContent = hideMeaning ? '❓ 뜻이 숨겨져 있어요' : wordObj.meaning;
+
+      // 하단 목표 단어 미니 표시줄
+      const strip = document.getElementById('wordStrip');
+      strip.innerHTML = '';
+      set.words.forEach((w, idx) => {
+        const chip = document.createElement('div');
+        chip.className = 'strip-item' + (idx === item.wordIndex ? ' current' : '');
+        chip.innerHTML = `<span>${w.emoji}</span><span>${w.text}</span>`;
+        chip.onclick = () => {
+          stopAutoPlay();
+          const targetSeqIdx = learnSequence.findIndex(s => s.wordIndex === idx && s.round === item.round);
+          if (targetSeqIdx !== -1) {
+            learnIndex = targetSeqIdx;
+            renderLearnCard(true);
+          }
+        };
+        strip.appendChild(chip);
+      });
+
+      const nextBtn = document.getElementById('nextLearnBtn');
+      if (learnIndex === learnSequence.length - 1) {
+        nextBtn.textContent = '문장 만들러 가기 ➡️';
+        nextBtn.className = 'btn btn-secondary';
+      } else {
+        nextBtn.textContent = '다음 단어 ➡️';
+        nextBtn.className = 'btn btn-primary';
+      }
+
+      if (shouldSpeak) {
+        speakCurrentWord(0.88);
+      }
+    }
+
+    function speakCurrentWord(rate = 0.88, onEnd = null) {
+      const set = SENTENCE_SETS[currentSetIdx];
+      const wordObj = set.words[learnSequence[learnIndex].wordIndex];
+      const card = document.getElementById('flashcard');
+      card.classList.add('speaking');
+      speakText(wordObj.text, rate, () => {
+        card.classList.remove('speaking');
+        if (onEnd) onEnd();
+      });
+    }
+
+    function nextLearnCard() {
+      stopAutoPlay();
+      if (learnIndex < learnSequence.length - 1) {
+        learnIndex++;
+        renderLearnCard(true);
+      } else {
+        playSuccessChime();
+        switchStep('scramble');
+      }
+    }
+
+    function prevLearnCard() {
+      stopAutoPlay();
+      if (learnIndex > 0) {
+        learnIndex--;
+        renderLearnCard(true);
+      }
+    }
+
+    function toggleMeaning() {
+      hideMeaning = !hideMeaning;
+      const btn = document.getElementById('toggleMeaningBtn');
+      btn.textContent = hideMeaning ? '👀 뜻 보이기' : '👀 뜻 숨기기';
+      btn.classList.toggle('active-toggle', hideMeaning);
+      renderLearnCard(false);
+    }
+
+    function toggleAutoPlay() {
+      if (autoPlayTimer) {
+        stopAutoPlay();
+      } else {
+        const btn = document.getElementById('autoPlayBtn');
+        btn.textContent = '⏸ 자동 멈추기';
+        btn.classList.add('active-toggle');
+        runAutoPlayStep();
+      }
+    }
+
+    function runAutoPlayStep() {
+      renderLearnCard(false);
+      speakCurrentWord(0.85, () => {
+        autoPlayTimer = setTimeout(() => {
+          if (!autoPlayTimer) return;
+          learnIndex = (learnIndex + 1) % learnSequence.length;
+          runAutoPlayStep();
+        }, 1400);
+      });
+    }
+
+    function stopAutoPlay() {
+      if (autoPlayTimer) {
+        clearTimeout(autoPlayTimer);
+        autoPlayTimer = null;
+      }
+      const btn = document.getElementById('autoPlayBtn');
+      if (btn) {
+        btn.textContent = '▶ 자동 번갈아 보기';
+        btn.classList.remove('active-toggle');
+      }
+    }
+
+    // ==================== 2단계: 문장 순서 재배치 ====================
+    function shuffleGuaranteed(items) {
+      const arr = items.map((item, idx) => ({ ...item, uid: idx }));
+      if (arr.length <= 1) return arr;
+      let attempts = 0;
+      do {
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        attempts++;
+      } while (arr.every((el, i) => el.uid === i) && attempts < 10);
+      return arr;
+    }
+
+    function initScrambleStep() {
+      const set = SENTENCE_SETS[currentSetIdx];
+      scrambledWords = shuffleGuaranteed(set.words);
+      placedWordIds = new Array(set.words.length).fill(null);
+      scrambleSolved = false;
+      renderScrambleUI();
+    }
+
+    function resetScramble() {
+      playPopSound();
+      initScrambleStep();
+    }
+
+    function renderScrambleUI(checkResult = null) {
+      const set = SENTENCE_SETS[currentSetIdx];
+      document.getElementById('scrambleKorean').textContent = `"${set.korean}"`;
+
+      // 슬롯 렌더링
+      const slotsEl = document.getElementById('sentenceSlots');
+      slotsEl.innerHTML = '';
+      placedWordIds.forEach((uid, slotIdx) => {
+        const slot = document.createElement('div');
+        slot.className = 'slot-box';
+
+        if (uid !== null) {
+          const wordObj = scrambledWords.find(w => w.uid === uid);
+          slot.classList.add('filled');
+          if (checkResult) {
+            slot.classList.add(checkResult[slotIdx] ? 'correct' : 'wrong');
+          }
+          slot.innerHTML = `
+            <div class="tile-emoji">${wordObj.emoji}</div>
+            <div class="tile-text">${wordObj.text}</div>
+          `;
+          if (!scrambleSolved) {
+            slot.onclick = () => removeWordFromSlot(slotIdx);
+          }
+        } else {
+          slot.innerHTML = `<span class="slot-number">${slotIdx + 1}</span>`;
+        }
+        slotsEl.appendChild(slot);
+      });
+
+      // 하단 단어 은행 렌더링
+      const bankEl = document.getElementById('wordBank');
+      bankEl.innerHTML = '';
+      scrambledWords.forEach(wordObj => {
+        const isUsed = placedWordIds.includes(wordObj.uid);
+        const tile = document.createElement('div');
+        tile.className = 'word-tile' + (isUsed ? ' used' : '');
+        tile.innerHTML = `
+          <div class="tile-emoji">${wordObj.emoji}</div>
+          <div class="tile-text">${wordObj.text}</div>
+        `;
+        tile.onclick = () => placeWordInSlot(wordObj);
+        bankEl.appendChild(tile);
+      });
+
+      const feedback = document.getElementById('scrambleFeedback');
+      const goReadBtn = document.getElementById('goReadBtn');
+
+      if (scrambleSolved) {
+        feedback.textContent = '🎉 정말 잘했어요! 완벽한 문장이 완성되었어요!';
+        feedback.className = 'feedback-banner success';
+        goReadBtn.classList.remove('hidden');
+      } else if (checkResult) {
+        feedback.textContent = '🤔 빨간색 카드를 눌러 다시 옮겨 볼까요? 힌트 소리도 들어보세요!';
+        feedback.className = 'feedback-banner error';
+        goReadBtn.classList.add('hidden');
+      } else {
+        feedback.textContent = '아래 단어를 차례대로 눌러 문장을 완성해 보세요!';
+        feedback.className = 'feedback-banner';
+        goReadBtn.classList.add('hidden');
+      }
+    }
+
+    function placeWordInSlot(wordObj) {
+      if (scrambleSolved) return;
+      const emptyIdx = placedWordIds.indexOf(null);
+      if (emptyIdx === -1) return;
+
+      playPopSound();
+      speakText(wordObj.text, 0.9);
+      placedWordIds[emptyIdx] = wordObj.uid;
+
+      // 모든 빈칸이 채워지면 자동 검사
+      if (!placedWordIds.includes(null)) {
+        const set = SENTENCE_SETS[currentSetIdx];
+        const results = placedWordIds.map((uid, idx) => {
+          const w = scrambledWords.find(item => item.uid === uid);
+          return w.text === set.words[idx].text;
+        });
+
+        if (results.every(Boolean)) {
+          scrambleSolved = true;
+          renderScrambleUI(results);
+          playSuccessChime();
+          launchConfetti();
+          setTimeout(() => speakFullSentence(0.85), 550);
+        } else {
+          renderScrambleUI(results);
+          playGentleError();
+        }
+      } else {
+        renderScrambleUI();
+      }
+    }
+
+    function removeWordFromSlot(slotIdx) {
+      if (scrambleSolved) return;
+      playPopSound();
+      placedWordIds[slotIdx] = null;
+      renderScrambleUI();
+    }
+
+    function speakFullSentence(rate = 0.85) {
+      const sentence = SENTENCE_SETS[currentSetIdx].words.map(w => w.text).join(' ') + '.';
+      speakText(sentence, rate);
+    }
+
+    // ==================== 3단계: 문장 읽기 연습 ====================
+    function initReadStep() {
+      readingStars = 0;
+      renderReadUI();
+    }
+
+    function clearReadingTimers() {
+      readingTimers.forEach(t => clearTimeout(t));
+      readingTimers = [];
+      document.querySelectorAll('.read-word-card').forEach(el => el.classList.remove('highlight'));
+    }
+
+    function renderReadUI() {
+      const set = SENTENCE_SETS[currentSetIdx];
+      const board = document.getElementById('completedBoard');
+      board.innerHTML = '';
+
+      set.words.forEach((wordObj, idx) => {
+        const card = document.createElement('div');
+        card.className = 'read-word-card';
+        card.id = `readWord_${idx}`;
+        card.innerHTML = `
+          <div class="read-emoji">${wordObj.emoji}</div>
+          <div class="read-text">${wordObj.text}</div>
+        `;
+        card.onclick = () => {
+          clearReadingTimers();
+          card.classList.add('highlight');
+          speakText(wordObj.text, 0.85, () => card.classList.remove('highlight'));
+        };
+        board.appendChild(card);
+      });
+
+      const period = document.createElement('div');
+      period.className = 'read-period';
+      period.textContent = '.';
+      board.appendChild(period);
+
+      document.getElementById('readKorean').textContent = set.korean;
+
+      // 별 표시 업데이트
+      const stars = document.querySelectorAll('#starsRow .star-icon');
+      stars.forEach((s, i) => s.classList.toggle('earned', i < readingStars));
+
+      const readBtn = document.getElementById('readAloudBtn');
+      if (readingStars >= 3) {
+        readBtn.textContent = '🏆 3번 읽기 대성공!';
+      } else {
+        readBtn.textContent = `🎤 큰 소리로 읽었어요! (${readingStars} / 3)`;
+      }
+
+      const nextSetBtn = document.getElementById('nextSetBtn');
+      nextSetBtn.textContent = currentSetIdx === SENTENCE_SETS.length - 1
+        ? '첫 번째 세트로 돌아가기 🔄'
+        : '다음 문장 세트 ➡️';
+    }
+
+    function playWordByWordReading() {
+      clearReadingTimers();
+      const words = SENTENCE_SETS[currentSetIdx].words;
+
+      function speakIdx(i) {
+        if (i >= words.length) {
+          // 한 단어씩 읽은 뒤 전체 문장을 자연스럽게 한 번 더 들려줌
+          const t = setTimeout(() => speakFullSentenceWithHighlight(), 450);
+          readingTimers.push(t);
+          return;
+        }
+        const el = document.getElementById(`readWord_${i}`);
+        if (el) el.classList.add('highlight');
+        speakText(words[i].text, 0.72, () => {
+          if (el) el.classList.remove('highlight');
+          const t = setTimeout(() => speakIdx(i + 1), 350);
+          readingTimers.push(t);
+        });
+      }
+
+      speakIdx(0);
+    }
+
+    function speakFullSentenceWithHighlight() {
+      clearReadingTimers();
+      const words = SENTENCE_SETS[currentSetIdx].words;
+      const sentence = words.map(w => w.text).join(' ') + '.';
+
+      // 단어별 순차 하이라이트 (브라우저 호환성을 위한 안정적 타이머 병행)
+      const stepMs = 460;
+      words.forEach((_, idx) => {
+        const t = setTimeout(() => {
+          document.querySelectorAll('.read-word-card').forEach(el => el.classList.remove('highlight'));
+          const card = document.getElementById(`readWord_${idx}`);
+          if (card) card.classList.add('highlight');
+        }, idx * stepMs);
+        readingTimers.push(t);
+      });
+
+      speakText(sentence, 0.85, () => {
+        clearReadingTimers();
+      });
+    }
+
+    function earnReadingStar() {
+      if (readingStars < 3) {
+        readingStars++;
+        playSuccessChime();
+        if (readingStars === 3) {
+          completedSets.add(currentSetIdx);
+          renderSetSelector();
+          launchConfetti();
+        }
+        renderReadUI();
+      } else {
+        playPopSound();
+        launchConfetti();
+      }
+    }
+
+    function goToNextSet() {
+      const nextIdx = (currentSetIdx + 1) % SENTENCE_SETS.length;
+      selectSet(nextIdx);
+    }
+
+    // 브라우저 음성 목록 미리 불러오기
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+    }
+
+    // 앱 시작
+    renderSetSelector();
+    initLearnStep();
+    initScrambleStep();
+    initReadStep();
+  </script>
+</body>
+</html>
